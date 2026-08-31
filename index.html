@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>바이브리치 전자책</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-950:#080d18;
+    --navy-900:#0b1324;
+    --navy-800:#111b32;
+    --navy-700:#182543;
+    --navy-600:#233156;
+    --line:#26355c;
+    --gold-500:#c9a24b;
+    --gold-400:#dcb968;
+    --gold-050:#f4e9cd;
+    --ink-000:#f2ede0;
+    --ink-100:#d9d3c2;
+    --ink-400:#9aa4bd;
+    --ink-500:#7683a1;
+    --font-display:'IBM Plex Sans KR','Noto Sans KR',sans-serif;
+    --font-body:'IBM Plex Sans KR','Noto Sans KR',sans-serif;
+    --font-mono:'IBM Plex Mono','Noto Sans KR',monospace;
+    --maxw:1080px;
+  }
+
+  *,*::before,*::after{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *,*::before,*::after{animation-duration:0.01ms !important;transition-duration:0.01ms !important;}
+  }
+
+  body{
+    margin:0;
+    background:var(--navy-950);
+    color:var(--ink-100);
+    font-family:var(--font-body);
+    font-size:16px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  h1,h2,h3{
+    font-family:var(--font-display);
+    color:var(--ink-000);
+    margin:0;
+    text-wrap:balance;
+    letter-spacing:-0.01em;
+  }
+
+  p{margin:0;}
+  a{color:inherit;}
+  img{max-width:100%;display:block;}
+
+  .wrap{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding-inline:clamp(20px,5vw,40px);
+  }
+
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:0.8rem;
+    color:var(--gold-400);
+    letter-spacing:0.02em;
+    display:flex;
+    align-items:center;
+    gap:0.6em;
+    margin-bottom:14px;
+  }
+  .eyebrow::before{content:"//";color:var(--ink-500);}
+
+  section{padding-block:clamp(56px,9vw,104px);}
+  section + section{border-top:1px solid var(--line);}
+
+  /* ---------- NAV ---------- */
+  header.site{
+    position:sticky;top:0;z-index:40;
+    background:rgba(8,13,24,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-row{
+    display:flex;align-items:center;justify-content:space-between;
+    padding-block:14px;
+  }
+  .logo{
+    font-family:var(--font-mono);
+    font-weight:600;
+    font-size:1rem;
+    color:var(--ink-000);
+    text-decoration:none;
+    letter-spacing:0.01em;
+  }
+  .logo span{color:var(--gold-400);}
+  .nav-cta{
+    font-family:var(--font-mono);
+    font-size:0.82rem;
+    padding:9px 16px;
+    border:1px solid var(--gold-500);
+    color:var(--gold-050);
+    text-decoration:none;
+    white-space:nowrap;
+  }
+  .nav-cta:hover{background:var(--gold-500);color:var(--navy-950);}
+
+  /* ---------- BUTTONS ---------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    font-family:var(--font-mono);
+    font-size:0.92rem;
+    font-weight:500;
+    padding:14px 26px;
+    border:1px solid transparent;
+    cursor:pointer;
+    text-decoration:none;
+    transition:transform 120ms ease, background 120ms ease, border-color 120ms ease;
+  }
+  .btn-primary{background:var(--gold-500);color:var(--navy-950);}
+  .btn-primary:hover{background:var(--gold-400);transform:translateY(-1px);}
+  .btn-ghost{border-color:var(--line);color:var(--ink-100);background:transparent;}
+  .btn-ghost:hover{border-color:var(--gold-500);color:var(--gold-050);}
+  .btn-block{width:100%;}
+  :focus-visible{outline:2px solid var(--gold-400);outline-offset:3px;}
+
+  /* ---------- HERO ---------- */
+  .hero{padding-top:clamp(64px,11vw,120px);}
+  .hero-grid{display:grid;gap:36px;}
+  .hero h1{
+    font-size:clamp(2rem,5vw,3.2rem);
+    line-height:1.18;
+    font-weight:700;
+  }
+  .hero h1 em{
+    font-style:normal;color:var(--gold-400);
+  }
+  .hero .sub{
+    margin-top:20px;
+    max-width:56ch;
+    color:var(--ink-400);
+    font-size:clamp(1rem,2vw,1.1rem);
+  }
+  .hero .cta-row{
+    display:flex;flex-wrap:wrap;gap:14px;margin-top:32px;
+  }
+  .trust-line{
+    margin-top:28px;
+    font-family:var(--font-mono);
+    font-size:0.78rem;
+    color:var(--ink-500);
+    display:flex;flex-wrap:wrap;gap:0;
+  }
+  .trust-line span:not(:last-child)::after{content:" · ";color:var(--line);}
+
+  .hero-panel{
+    border:1px solid var(--line);
+    background:var(--navy-800);
+    padding:22px;
+    font-family:var(--font-mono);
+    font-size:0.86rem;
+    color:var(--ink-400);
+  }
+  .hero-panel .bar{
+    display:flex;gap:6px;margin-bottom:16px;
+  }
+  .hero-panel .bar i{width:9px;height:9px;border-radius:50%;background:var(--navy-600);display:block;}
+  .hero-panel pre{margin:0;white-space:pre-wrap;line-height:1.8;}
+  .hero-panel .k{color:var(--gold-400);}
+  .hero-panel .s{color:var(--ink-100);}
+
+  /* ---------- WHO FOR ---------- */
+  .card-grid{
+    display:grid;gap:16px;
+    grid-template-columns:1fr;
+    margin-top:36px;
+  }
+  .who-card{
+    border:1px solid var(--line);
+    padding:24px;
+    background:var(--navy-900);
+  }
+  .who-card .num{
+    font-family:var(--font-mono);
+    color:var(--ink-500);
+    font-size:0.8rem;
+  }
+  .who-card h3{font-size:1.05rem;margin-top:10px;font-weight:600;}
+  .who-card p{margin-top:8px;color:var(--ink-400);font-size:0.94rem;}
+
+  /* ---------- DIFFERENTIATORS ---------- */
+  .diff-list{margin-top:36px;border-top:1px solid var(--line);}
+  .diff-row{
+    display:grid;
+    grid-template-columns:64px 1fr;
+    gap:20px;
+    padding-block:26px;
+    border-bottom:1px solid var(--line);
+  }
+  .diff-row .num{
+    font-family:var(--font-mono);
+    font-size:1.3rem;
+    color:var(--gold-400);
+  }
+  .diff-row h3{font-size:1.08rem;font-weight:600;}
+  .diff-row p{margin-top:8px;color:var(--ink-400);font-size:0.95rem;max-width:60ch;}
+
+  /* ---------- CURRICULUM ---------- */
+  .curr-grid{
+    display:grid;gap:20px;
+    grid-template-columns:1fr;
+    margin-top:36px;
+  }
+  .curr-col{border:1px solid var(--line);background:var(--navy-900);}
+  .curr-head{
+    padding:18px 22px;
+    border-bottom:1px solid var(--line);
+    font-family:var(--font-mono);
+    font-size:0.82rem;
+    color:var(--gold-400);
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .curr-body{padding:8px 0;}
+  .curr-item{
+    display:flex;gap:14px;align-items:baseline;
+    padding:14px 22px;
+    border-bottom:1px solid var(--navy-700);
+  }
+  .curr-item:last-child{border-bottom:none;}
+  .curr-item .tag{
+    font-family:var(--font-mono);
+    font-size:0.76rem;
+    color:var(--ink-500);
+    flex:0 0 auto;
+    min-width:64px;
+  }
+  .curr-item .tag.free{color:var(--gold-400);}
+  .curr-item .txt strong{display:block;color:var(--ink-000);font-size:0.96rem;font-weight:500;}
+  .curr-item .txt small{color:var(--ink-500);font-size:0.82rem;}
+
+  /* ---------- FORM ---------- */
+  .form-section{
+    background:var(--navy-900);
+  }
+  .form-grid{
+    display:grid;gap:40px;
+    margin-top:36px;
+  }
+  .form-panel{
+    border:1px solid var(--line);
+    background:var(--navy-800);
+    padding:clamp(22px,4vw,36px);
+  }
+  .field{margin-bottom:18px;}
+  .field label{
+    display:block;
+    font-family:var(--font-mono);
+    font-size:0.78rem;
+    color:var(--ink-400);
+    margin-bottom:8px;
+  }
+  .field input[type="text"],
+  .field input[type="email"],
+  .field select{
+    width:100%;
+    background:var(--navy-950);
+    border:1px solid var(--line);
+    color:var(--ink-000);
+    font-family:var(--font-body);
+    font-size:0.98rem;
+    padding:13px 14px;
+    appearance:none;
+    -webkit-appearance:none;
+  }
+  .field select{
+    background-image:linear-gradient(45deg, transparent 50%, var(--ink-500) 50%),linear-gradient(135deg, var(--ink-500) 50%, transparent 50%);
+    background-position:calc(100% - 20px) center, calc(100% - 15px) center;
+    background-size:5px 5px, 5px 5px;
+    background-repeat:no-repeat;
+  }
+  .field input:focus,.field select:focus{border-color:var(--gold-500);}
+  .radio-group{display:grid;gap:10px;}
+  .radio-opt{
+    display:flex;align-items:center;gap:10px;
+    border:1px solid var(--line);
+    padding:12px 14px;
+    cursor:pointer;
+    font-size:0.92rem;
+  }
+  .radio-opt:has(input:checked){border-color:var(--gold-500);background:rgba(201,162,75,0.08);}
+  .radio-opt input{accent-color:var(--gold-500);}
+  .consent{
+    display:flex;gap:10px;align-items:flex-start;
+    font-size:0.82rem;color:var(--ink-500);
+    margin-block:22px;
+  }
+  .consent input{margin-top:3px;accent-color:var(--gold-500);}
+  #signup-form .btn{margin-top:6px;}
+
+  .confirm{
+    display:none;
+    border:1px solid var(--gold-500);
+    background:rgba(201,162,75,0.08);
+    padding:28px;
+    text-align:center;
+  }
+  .confirm.show{display:block;}
+  #signup-form.hide{display:none;}
+  .confirm h3{color:var(--gold-050);font-size:1.1rem;}
+  .confirm p{margin-top:10px;color:var(--ink-100);font-size:0.92rem;}
+
+  .form-side .eyebrow{margin-top:0;}
+  .form-side p{color:var(--ink-400);margin-top:14px;font-size:0.95rem;max-width:44ch;}
+  .form-side ul{margin:20px 0 0;padding:0;list-style:none;}
+  .form-side li{
+    font-family:var(--font-mono);
+    font-size:0.85rem;
+    color:var(--ink-400);
+    padding:10px 0;
+    border-top:1px solid var(--line);
+    display:flex;gap:10px;
+  }
+  .form-side li:last-child{border-bottom:1px solid var(--line);}
+  .form-side li::before{content:"›";color:var(--gold-400);}
+
+  /* ---------- FAQ ---------- */
+  .faq-list{margin-top:36px;border-top:1px solid var(--line);}
+  details{border-bottom:1px solid var(--line);}
+  details summary{
+    list-style:none;
+    cursor:pointer;
+    padding:20px 4px;
+    display:flex;justify-content:space-between;align-items:center;
+    gap:20px;
+    font-weight:500;
+    color:var(--ink-000);
+    font-size:1rem;
+  }
+  details summary::-webkit-details-marker{display:none;}
+  details summary::after{
+    content:"+";
+    font-family:var(--font-mono);
+    color:var(--gold-400);
+    font-size:1.3rem;
+    flex:0 0 auto;
+    transition:transform 150ms ease;
+  }
+  details[open] summary::after{transform:rotate(45deg);}
+  details .a{
+    padding:0 4px 22px;
+    color:var(--ink-400);
+    font-size:0.94rem;
+    max-width:64ch;
+  }
+
+  /* ---------- FINAL CTA ---------- */
+  .final-cta{
+    background:var(--gold-500);
+    color:var(--navy-950);
+  }
+  .final-cta .wrap{text-align:center;}
+  .final-cta h2{color:var(--navy-950);font-size:clamp(1.6rem,4vw,2.4rem);}
+  .final-cta p{color:var(--navy-800);margin-top:14px;font-size:1.02rem;}
+  .final-cta .btn-primary{
+    margin-top:30px;
+    background:var(--navy-950);color:var(--gold-050);
+  }
+  .final-cta .btn-primary:hover{background:var(--navy-800);}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    padding-block:32px;
+    font-family:var(--font-mono);
+    font-size:0.76rem;
+    color:var(--ink-500);
+  }
+  footer .wrap{
+    display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;
+  }
+
+  section h2{font-size:clamp(1.5rem,3.4vw,2.1rem);font-weight:700;max-width:20ch;}
+
+  @media (min-width:640px){
+    .card-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media (min-width:860px){
+    .hero-grid{grid-template-columns:1.1fr 0.9fr;align-items:center;}
+    .curr-grid{grid-template-columns:1fr 1fr;}
+    .form-grid{grid-template-columns:0.85fr 1.15fr;}
+    .diff-row{grid-template-columns:80px 1fr;}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav-row">
+    <a class="logo" href="#top">바이브리치<span>_</span></a>
+    <a class="nav-cta" href="#signup">무료 전자책 받기</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">AI × 개발자 생산성</p>
+        <h1>AI를 <em>진짜 써먹는</em><br>개발자가 됩니다</h1>
+        <p class="sub">8년차 현업 개발자 출신 강사가 정리한 실전 프롬프트와 업무 자동화 워크플로우를, 미니 전자책으로 무료로 받아보세요.</p>
+        <div class="cta-row">
+          <a href="#signup" class="btn btn-primary">무료 전자책 신청하기</a>
+          <a href="#curriculum" class="btn btn-ghost">4주 과정 커리큘럼 보기</a>
+        </div>
+        <p class="trust-line">
+          <span>SAP ERP 강사</span>
+          <span>대학교 AI학과 교수</span>
+          <span>8년차 현업 개발자 출신</span>
+        </p>
+      </div>
+      <div class="hero-panel">
+        <div class="bar"><i></i><i></i><i></i></div>
+        <pre><span class="k">$</span> <span class="s">cat</span> today_todo.md
+
+- 반복 업무 자동화하기      <span class="k">[ ]</span>
+- 좋은 프롬프트 찾기        <span class="k">[ ]</span>
+- 야근 없이 퇴근하기        <span class="k">[ ]</span>
+
+<span class="k">$</span> <span class="s">open</span> 바이브리치_전자책.pdf
+<span class="k">→ 로딩 중... 오늘 안에 받아보세요.</span></pre>
+      </div>
+    </div>
+  </section>
+
+  <section id="who">
+    <div class="wrap">
+      <p class="eyebrow">이런 분이라면</p>
+      <h2>지금 딱 필요한 자료입니다</h2>
+      <div class="card-grid">
+        <div class="who-card">
+          <p class="num">01</p>
+          <h3>비전공자 개발자·바이브코더</h3>
+          <p>AI 도구는 써봤지만 결과물이 늘 애매하게 느껴진다면</p>
+        </div>
+        <div class="who-card">
+          <p class="num">02</p>
+          <h3>반복 업무에 지친 실무자</h3>
+          <p>매일 비슷한 보고서·코드·문서 작업을 손으로 반복하고 있다면</p>
+        </div>
+        <div class="who-card">
+          <p class="num">03</p>
+          <h3>개발자 전환 준비생</h3>
+          <p>AI를 활용한 개발 역량을 빠르게, 제대로 갖추고 싶다면</p>
+        </div>
+        <div class="who-card">
+          <p class="num">04</p>
+          <h3>수익화까지 고민하는 분</h3>
+          <p>AI 활용을 넘어, 이걸로 실제 수익 구조까지 만들고 싶다면</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="diff">
+    <div class="wrap">
+      <p class="eyebrow">차별점</p>
+      <h2>왜 바이브리치인가</h2>
+      <div class="diff-list">
+        <div class="diff-row">
+          <p class="num">01</p>
+          <div>
+            <h3>실무로 검증된 노하우</h3>
+            <p>8년간 현업에서 직접 개발하며 쌓은 방식입니다. 이론이 아니라, 실제로 돌아가는 워크플로우만 담았습니다.</p>
+          </div>
+        </div>
+        <div class="diff-row">
+          <p class="num">02</p>
+          <div>
+            <h3>현장과 교육을 모두 아는 강사</h3>
+            <p>SAP ERP 강사이자 대학교 AI학과 교수로서, 실무 경험과 교육 노하우를 함께 커리큘럼에 녹였습니다.</p>
+          </div>
+        </div>
+        <div class="diff-row">
+          <p class="num">03</p>
+          <div>
+            <h3>그대로 복사해서 쓰는 템플릿</h3>
+            <p>따로 응용할 필요 없이 바로 붙여넣어 쓰는 프롬프트와 자동화 워크플로우로 구성했습니다.</p>
+          </div>
+        </div>
+        <div class="diff-row">
+          <p class="num">04</p>
+          <div>
+            <h3>낮은 진입장벽</h3>
+            <p>1주차 무료 라이브 강의로 먼저 확인하고, 필요할 때만 2~4주차로 이어가는 구조입니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="curriculum">
+    <div class="wrap">
+      <p class="eyebrow">커리큘럼</p>
+      <h2>전자책 한 권, 그리고 4주</h2>
+      <div class="curr-grid">
+        <div class="curr-col">
+          <div class="curr-head"><span>미니 전자책</span><span>무료</span></div>
+          <div class="curr-body">
+            <div class="curr-item">
+              <span class="tag">Part 1</span>
+              <span class="txt"><strong>실전 프롬프트 30선</strong><small>개발자가 바로 쓰는 프롬프트 모음</small></span>
+            </div>
+            <div class="curr-item">
+              <span class="tag">Part 2</span>
+              <span class="txt"><strong>업무 자동화 워크플로우 템플릿</strong><small>반복 업무를 줄이는 실행 순서</small></span>
+            </div>
+            <div class="curr-item">
+              <span class="tag">Part 3</span>
+              <span class="txt"><strong>상황별 AI 도구 치트시트</strong><small>어떤 상황에 뭘 써야 하는지 정리</small></span>
+            </div>
+          </div>
+        </div>
+        <div class="curr-col">
+          <div class="curr-head"><span>4주 라이브 과정</span><span>1주차 무료</span></div>
+          <div class="curr-body">
+            <div class="curr-item">
+              <span class="tag free">1주차</span>
+              <span class="txt"><strong>클로드 AI 기초 &amp; 개발자 활용법</strong><small>무료 공개 라이브</small></span>
+            </div>
+            <div class="curr-item">
+              <span class="tag">2주차</span>
+              <span class="txt"><strong>실전 프롬프트 엔지니어링</strong><small>업무 맥락에 맞춘 프롬프트 설계</small></span>
+            </div>
+            <div class="curr-item">
+              <span class="tag">3주차</span>
+              <span class="txt"><strong>업무 자동화 워크플로우 구축</strong><small>도구 연결부터 실행까지</small></span>
+            </div>
+            <div class="curr-item">
+              <span class="tag">4주차</span>
+              <span class="txt"><strong>AI로 만드는 수익화 모델</strong><small>1:1 피드백 포함</small></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="signup" class="form-section">
+    <div class="wrap">
+      <p class="eyebrow">신청</p>
+      <h2>이름과 이메일만 남겨주세요</h2>
+      <div class="form-grid">
+        <div class="form-side">
+          <p class="eyebrow">받게 되는 것</p>
+          <p>관심분야를 선택하면 그에 맞는 다음 단계로 안내해 드립니다.</p>
+          <ul>
+            <li>미니 전자책 PDF (이메일 발송)</li>
+            <li>1주차 무료 라이브 강의 안내</li>
+            <li>희망 시 4주 과정 1:1 상담</li>
+          </ul>
+        </div>
+        <div class="form-panel">
+          <form id="signup-form" novalidate>
+            <div class="field">
+              <label for="name">이름</label>
+              <input type="text" id="name" name="name" placeholder="홍길동" required>
+            </div>
+            <div class="field">
+              <label for="email">이메일</label>
+              <input type="email" id="email" name="email" placeholder="you@example.com" required>
+            </div>
+            <div class="field">
+              <label>관심분야</label>
+              <div class="radio-group">
+                <label class="radio-opt"><input type="radio" name="interest" value="프롬프트 활용" required> 프롬프트 활용</label>
+                <label class="radio-opt"><input type="radio" name="interest" value="업무 자동화"> 업무 자동화</label>
+                <label class="radio-opt"><input type="radio" name="interest" value="4주 과정 상담"> 4주 과정 상담</label>
+              </div>
+            </div>
+            <label class="consent">
+              <input type="checkbox" id="consent" required>
+              <span>수집한 이름·이메일은 전자책 발송 및 과정 안내 목적으로만 사용되며, 목적 달성 후 파기됩니다. (필수)</span>
+            </label>
+            <button type="submit" class="btn btn-primary btn-block">신청 완료하기</button>
+          </form>
+          <div class="confirm" id="confirm-box">
+            <h3 id="confirm-title">신청이 접수되었습니다</h3>
+            <p id="confirm-body"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <p class="eyebrow">FAQ</p>
+      <h2>자주 묻는 질문</h2>
+      <div class="faq-list">
+        <details>
+          <summary>전자책은 정말 무료인가요?</summary>
+          <div class="a">네, 신청 폼 제출 후 입력하신 이메일로 무료 전자책 PDF를 보내드립니다.</div>
+        </details>
+        <details>
+          <summary>4주 과정은 얼마인가요?</summary>
+          <div class="a">1주차는 누구나 무료로 참여하는 라이브 강의입니다. 2~4주차부터 유료로 전환되며, 신청 후 자세한 안내를 보내드립니다.</div>
+        </details>
+        <details>
+          <summary>비전공자도 따라갈 수 있나요?</summary>
+          <div class="a">네. 비전공자 개발자와 바이브코더의 눈높이에 맞춰 실습 위주로 설계되어 있습니다.</div>
+        </details>
+        <details>
+          <summary>신청 후 언제 연락받나요?</summary>
+          <div class="a">영업일 기준 1~2일 이내에 입력하신 이메일로 안내드립니다.</div>
+        </details>
+        <details>
+          <summary>어떤 AI 도구를 주로 다루나요?</summary>
+          <div class="a">클로드(Claude)를 중심으로, 실무에 바로 적용 가능한 프롬프트와 워크플로우를 다룹니다.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="final-cta">
+    <div class="wrap">
+      <h2>지금 무료로 시작하세요</h2>
+      <p>전자책 신청은 30초, 첫 번째 변화는 오늘부터 시작됩니다.</p>
+      <a href="#signup" class="btn btn-primary">무료 전자책 신청하기</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>ⓒ 2026 바이브리치</span>
+    <span>문의: sondurich@gmail.com</span>
+  </div>
+</footer>
+
+<script>
+  // Google Apps Script 웹앱 배포 후 발급되는 URL로 교체하세요.
+  // 예: https://script.google.com/macros/s/AKfycb.../exec
+  var GOOGLE_SHEET_ENDPOINT = 'https://script.google.com/macros/s/AKfycbySr835SnEmjWPQPWcMngDHLDaF3Z4F0oxKO6xUITczZAJV2IT7dTi3Byvdb1k_SsR9/exec';
+
+  (function(){
+    var form = document.getElementById('signup-form');
+    var confirmBox = document.getElementById('confirm-box');
+    var confirmTitle = document.getElementById('confirm-title');
+    var confirmBody = document.getElementById('confirm-body');
+    var submitBtn = form.querySelector('button[type="submit"]');
+
+    function showConfirm(interestValue){
+      if(interestValue === '4주 과정 상담'){
+        confirmTitle.textContent = '상담 신청이 접수되었습니다';
+        confirmBody.textContent = '입력하신 이메일로 1~2일 이내에 4주 과정 상담 일정을 안내해 드립니다.';
+      } else {
+        confirmTitle.textContent = '신청이 접수되었습니다';
+        confirmBody.textContent = '입력하신 이메일로 무료 전자책 PDF와 1주차 무료 라이브 강의 안내를 보내드립니다.';
+      }
+      form.classList.add('hide');
+      confirmBox.classList.add('show');
+    }
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      if(!form.checkValidity()){
+        form.reportValidity();
+        return;
+      }
+      var interest = form.querySelector('input[name="interest"]:checked');
+      var interestValue = interest ? interest.value : '';
+
+      if(!GOOGLE_SHEET_ENDPOINT || GOOGLE_SHEET_ENDPOINT.indexOf('PASTE_YOUR') === 0){
+        // 엔드포인트 미설정 시에도 확인 화면은 보여주되, 실제 전송은 되지 않았음을 콘솔에 남깁니다.
+        console.warn('GOOGLE_SHEET_ENDPOINT가 설정되지 않아 구글 시트로 전송되지 않았습니다.');
+        showConfirm(interestValue);
+        return;
+      }
+
+      var payload = new FormData();
+      payload.append('name', document.getElementById('name').value.trim());
+      payload.append('email', document.getElementById('email').value.trim());
+      payload.append('interest', interestValue);
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = '전송 중...';
+
+      // Apps Script 웹앱은 CORS 응답 헤더를 주지 않으므로 no-cors로 전송합니다.
+      // 응답 내용은 읽을 수 없지만(opaque), 요청 자체는 정상적으로 시트에 기록됩니다.
+      fetch(GOOGLE_SHEET_ENDPOINT, {
+        method: 'POST',
+        mode: 'no-cors',
+        body: payload
+      }).then(function(){
+        showConfirm(interestValue);
+      }).catch(function(err){
+        submitBtn.disabled = false;
+        submitBtn.textContent = '신청 완료하기';
+        alert('전송 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.');
+        console.error(err);
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>
